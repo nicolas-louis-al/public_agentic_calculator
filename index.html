@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agentic Cost Estimator v2.4</title>
+    <title>Agentic Cost Estimator v2.5</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -184,7 +184,7 @@
                         <i class="fa-solid fa-calculator text-white text-xl"></i>
                     </div>
                     <h1 class="text-3xl font-bold tracking-tight text-slate-900">
-                        Agentic Cost Estimator <span class="text-sm font-normal text-slate-400 ml-2">v2.4</span>
+                        Agentic Cost Estimator <span class="text-sm font-normal text-slate-400 ml-2">v2.5</span>
                     </h1>
                 </div>
                 
@@ -748,15 +748,31 @@
 
                 <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-200 before:to-transparent">
 
-                    <!-- v2.4 -->
+                    <!-- v2.5 -->
                     <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
                         <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-slate-200 group-[.is-active]:bg-blue-600 text-slate-500 group-[.is-active]:text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
                             <i class="fa-solid fa-chart-line text-xs"></i>
                         </div>
                         <div class="w-[calc(100%-4rem)] md:w-[45%] p-4 rounded-xl border border-slate-100 bg-slate-50 shadow-sm">
                             <div class="flex items-center justify-between space-x-2 mb-1">
+                                <div class="font-bold text-slate-800">December 2026 Copilot Models & Pricing Update</div>
+                                <time class="font-mono text-[10px] text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded">v2.5</time>
+                            </div>
+                            <div class="text-slate-500 text-xs leading-relaxed">
+                                Added GPT-6.2/6.3, Gemini 4 Neon, and MAI Code 2 models. Updated Gemini 4 rates after the promotion ended and refreshed the catalog against GitHub's supported-model list. Claude Sonnet 4 is marked deprecated.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- v2.4 -->
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-slate-200 group-[.is-active]:bg-blue-600 text-slate-500 group-[.is-active]:text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                            <i class="fa-solid fa-chart-line text-xs"></i>
+                        </div>
+                        <div class="w-[calc(100%-4rem)] md:w-[45%] p-4 rounded-xl border border-slate-100 bg-slate-50 shadow-sm">
+                            <div class="flex items-center justify-between space-x-2 mb-1">
                                 <div class="font-bold text-slate-800">November 2026 Copilot Models & Pricing Update</div>
-                                <time class="font-mono text-[10px] text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded">v2.4</time>
+                                <time class="font-mono text-[10px] text-slate-500 font-bold bg-slate-100 px-2 py-0.5 rounded">v2.4</time>
                             </div>
                             <div class="text-slate-500 text-xs leading-relaxed">
                                 Synced available models and per-token rates with GitHub Copilot's published pricing. Added current models and removed retired entries. Gemini 4 Carbon rate reflects its promotion through December 1, 2026. Estimates exclude cache-write charges.
@@ -988,7 +1004,8 @@
 
         // --- APPLICATION STATE ---
         const REPORT_DISCLAIMER = "Estimations are provided as-is, and are used under responsibility of the one who uses it. The responsibility of Air Liquide and its affiliates cannot be engaged.";
-        const MODEL_STORAGE_KEY = 'public_agentic_calculator_models_20261117';
+        const MODEL_STORAGE_KEY = 'public_agentic_calculator_models_20261215';
+        const PREVIOUS_MODEL_STORAGE_KEY = 'public_agentic_calculator_models_20261117';
         const LEGACY_MODEL_STORAGE_KEY = 'public_agentic_calculator_models_20260917';
         const wbsState = {};
         let wbsMode = 'standard'; // 'standard' or 'prorata'
@@ -1024,9 +1041,10 @@
                     MODELS.length = 0;
                     MODELS.push(...JSON.parse(savedModels));
                 } else {
-                    const legacyModels = localStorage.getItem(LEGACY_MODEL_STORAGE_KEY);
-                    if (legacyModels) {
-                        const customModels = JSON.parse(legacyModels).filter(model => model.id?.startsWith('custom-'));
+                    const previousModels = localStorage.getItem(PREVIOUS_MODEL_STORAGE_KEY)
+                        || localStorage.getItem(LEGACY_MODEL_STORAGE_KEY);
+                    if (previousModels) {
+                        const customModels = JSON.parse(previousModels).filter(model => model.id?.startsWith('custom-'));
                         MODELS.push(...customModels);
                         localStorage.setItem(MODEL_STORAGE_KEY, JSON.stringify(MODELS));
                     }
